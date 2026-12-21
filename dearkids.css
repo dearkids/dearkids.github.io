@@ -1,0 +1,29 @@
+/* mykids shared styles: picture menus for little ones */
+:root{--bg:#f6f6fb;--card:#fff;--ink:#1d1d2b;--ink2:#5b5b72;--line:#dcdcea;--accent:#3b3fa8;--accent-bg:#e8e9fa;--ok:#1fa971;--bad:#e5484d}
+@media (prefers-color-scheme:dark){:root{--bg:#14141f;--card:#1f1f2e;--ink:#f0f0fa;--ink2:#a8a8c0;--line:#34344a;--accent:#9ea2ff;--accent-bg:#2b2c55;--ok:#3ccf91;--bad:#ff6b70}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:480px}
+.topbar{display:flex;align-items:center;gap:8px;min-height:52px;margin-bottom:6px}
+.topbar .sp{flex:1}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border:2px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;text-decoration:none;cursor:pointer}
+.ibtn .em{font-size:24px;line-height:1}
+.ibtn:active{transform:scale(.95)}
+.lead{font-size:48px;text-align:center;margin:0;line-height:1.2}
+h1{font-size:28px;font-weight:700;margin:2px 0 2px;text-align:center}
+.sub{color:var(--ink2);margin:0 0 16px;font-size:15px;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:160px;padding:12px 6px;border:3px solid var(--line);border-radius:24px;background:var(--tint,var(--card));color:var(--ink);font:inherit;text-align:center;text-decoration:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.tile .em{font-size:60px;line-height:1.1}
+.tile .sm{font-size:26px;color:var(--accent);font-weight:700;line-height:1.2;white-space:nowrap}
+.tile .tx{font-size:16px;color:var(--ink2);font-weight:600;line-height:1.2}
+.tile.wide{grid-column:1/-1;min-height:118px;flex-direction:row;gap:16px}
+.tile.wide .col{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.tile:active{transform:scale(.96)}
+.tile.soon{opacity:.75;border-style:dashed}
+.tile .badge{position:absolute;top:8px;right:10px;font-size:12px;font-weight:700;background:var(--accent-bg);color:var(--accent);border-radius:10px;padding:2px 8px}
+.c-abc{--tint:rgba(255,153,51,.15)} .c-math{--tint:rgba(30,140,200,.14)} .c-garden{--tint:rgba(60,160,80,.15)}
+.c-en{--tint:rgba(220,60,90,.12)} .c-dia{--tint:rgba(120,80,220,.14)} .c-quiz{--tint:rgba(255,200,0,.18)}
+.foot{color:var(--ink2);font-size:13px;text-align:center;margin-top:20px}
+@media (prefers-reduced-motion:reduce){.tile:active,.ibtn:active{transform:none}}
