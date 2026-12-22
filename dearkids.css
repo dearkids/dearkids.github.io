@@ -25,5 +25,6 @@ h1{font-size:28px;font-weight:700;margin:2px 0 2px;text-align:center}
 .tile .badge{position:absolute;top:8px;right:10px;font-size:12px;font-weight:700;background:var(--accent-bg);color:var(--accent);border-radius:10px;padding:2px 8px}
 .c-abc{--tint:rgba(255,153,51,.15)} .c-math{--tint:rgba(30,140,200,.14)} .c-garden{--tint:rgba(60,160,80,.15)}
 .c-en{--tint:rgba(220,60,90,.12)} .c-dia{--tint:rgba(120,80,220,.14)} .c-quiz{--tint:rgba(255,200,0,.18)}
+.c-sci{--tint:rgba(60,70,190,.16)} .c-space{--tint:rgba(255,190,40,.16)} .c-map{--tint:rgba(30,160,140,.15)}
 .foot{color:var(--ink2);font-size:13px;text-align:center;margin-top:20px}
 @media (prefers-reduced-motion:reduce){.tile:active,.ibtn:active{transform:none}}
