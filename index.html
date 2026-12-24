@@ -5,13 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3b3fa8">
 <title>Dear Kids · learn and play</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Noto+Sans+Devanagari:wght@500&family=Noto+Sans+Tamil:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500&family=Noto+Sans+Tamil:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="dearkids.css">
 <link rel="icon" type="image/png" href="https://dearkids.github.io/favicon.png">
 <link rel="apple-touch-icon" href="https://dearkids.github.io/apple-touch-icon.png">
+<style>
+/* the animated year opens over the menu */
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;color-scheme:light;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#63c0f5}
+#intro>div{width:100%;max-width:536px;margin:0 auto}
+#intro .topbar{position:relative;z-index:2;margin-bottom:2px}
+#intro .ibtn{background:#fff;color:#1d1d2b;border-color:#dcdcea}
+#intro b{font-size:19px}
+[hidden]{display:none!important}
+main.up{animation:up .7s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{0%{transform:translateY(60vh);opacity:0}}
+main{position:relative}
+#again{position:absolute;top:0;right:0;width:50px;padding:0}
+@media (prefers-reduced-motion:reduce){main.up{animation:none}}
+</style>
 </head>
 <body>
+<div id="intro" hidden>
+  <div class="topbar"><span class="ibtn"><span class="em">🌈</span><b>Dear Kids</b></span><span class="sp"></span><button class="ibtn" id="snd" type="button" aria-label="Sound on or off"><span class="em">🔊</span></button></div>
+  <div id="year"></div>
+</div>
 <main>
+<button class="ibtn" id="again" type="button" aria-label="Watch the seasons"><span class="em">🎡</span></button>
 <div class="lead" aria-hidden="true">🌈🧸🌟</div>
 <h1>Dear Kids</h1>
 <p class="sub">Tap a picture to learn and play.</p>
@@ -23,5 +42,23 @@
   <a class="tile c-garden soon" href="gardening.html"><span class="badge">soon</span><span class="em">🌱</span><span class="sm">🌻🥕</span><span class="tx">Gardening</span></a>
 </nav>
 </main>
+<script src="year/scene.js"></script>
+<script src="year/tune.js"></script>
+<script src="year/show.js"></script>
+<script>
+(function(){
+  if(!window.YEAR_SHOW)return; /* without the year files, the menu still works */
+  var I=document.getElementById("intro"),M=document.querySelector("main"),B=document.getElementById("snd");
+  var show=YEAR_SHOW.mount(document.getElementById("year"),{set:"india",menu:close});
+  function open(){I.hidden=false;M.hidden=true;show.open()}
+  function close(){show.close();I.hidden=true;M.hidden=false;M.className="up";try{sessionStorage.setItem("dk-year-seen","1")}catch(e){}}
+  document.getElementById("again").onclick=open;
+  B.onclick=function(){SOUND.set(!SOUND.isOn())};
+  SOUND.onChange(function(v){B.firstChild.textContent=v?"🔊":"🔇"});
+  /* once per visit, so coming home from a game goes straight to the menu */
+  var seen=false;try{seen=sessionStorage.getItem("dk-year-seen")}catch(e){}
+  if(!seen)open();
+})();
+</script>
 </body>
 </html>
