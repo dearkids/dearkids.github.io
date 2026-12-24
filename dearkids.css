@@ -28,3 +28,37 @@ h1{font-size:28px;font-weight:700;margin:2px 0 2px;text-align:center}
 .c-sci{--tint:rgba(60,70,190,.16)} .c-space{--tint:rgba(255,190,40,.16)} .c-map{--tint:rgba(30,160,140,.15)}
 .foot{color:var(--ink2);font-size:13px;text-align:center;margin-top:20px}
 @media (prefers-reduced-motion:reduce){.tile:active,.ibtn:active{transform:none}}
+
+/* ---- lively menu backgrounds (dearkids-fun.js) ---- */
+.fun,.fun-burst{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fun{z-index:0;background:var(--fun-bg,transparent)}
+.fun-burst{z-index:4}
+.fun span,.fun-burst span{position:absolute;left:0;top:0;line-height:1;will-change:transform,opacity;white-space:nowrap}
+.fun-t{font-family:"Baloo 2","Noto Sans Devanagari","Noto Sans Tamil",sans-serif;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+body[data-fun] main{position:relative;z-index:1}
+/* tiles stay solid so words read clearly over the moving things */
+body[data-fun] .tile{background:linear-gradient(var(--tint,transparent),var(--tint,transparent)),var(--card);box-shadow:0 4px 0 var(--line)}
+body[data-fun] .ibtn{position:relative;z-index:1}
+body.fun-on .tiles .tile{animation:fun-in .5s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes fun-in{0%{transform:scale(.6) translateY(30px);opacity:0}}
+.tile.fun-hop{animation:fun-hop .42s ease!important}
+@keyframes fun-hop{30%{transform:scale(1.08) rotate(-2deg)}60%{transform:scale(.97) rotate(1deg)}}
+body[data-fun] .lead{display:block;animation:fun-bob 2.6s ease-in-out infinite}
+@keyframes fun-bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+body[data-fun=home]{--fun-bg:linear-gradient(180deg,#dff3ff 0%,#fff6e6 55%,#ffeef6 100%)}
+body[data-fun=language]{--fun-bg:linear-gradient(180deg,#fff0e2 0%,#fff9ee 60%,#ffeef3 100%)}
+body[data-fun=math]{--fun-bg:linear-gradient(180deg,#e3f2ff 0%,#f1f8ff 60%,#eef0ff 100%)}
+body[data-fun=science]{--fun-bg:radial-gradient(circle at 80% 8%,#fff3c4 0,transparent 30%),linear-gradient(180deg,#e7e5ff 0%,#f1efff 60%,#e9f4ff 100%)}
+body[data-fun=maps]{--fun-bg:linear-gradient(180deg,#d9f4ff 0%,#eefaf7 60%,#e6f7ea 100%)}
+body[data-fun=garden]{--fun-bg:linear-gradient(180deg,#e2f7ff 0%,#f0fbe9 55%,#dff3d2 100%)}
+@media (prefers-color-scheme:dark){
+  body[data-fun=home]{--fun-bg:linear-gradient(180deg,#151a33,#1d1830)}
+  body[data-fun=language]{--fun-bg:linear-gradient(180deg,#24180f,#1c1622)}
+  body[data-fun=math]{--fun-bg:linear-gradient(180deg,#0f1b2e,#161a30)}
+  body[data-fun=science]{--fun-bg:linear-gradient(180deg,#0d0f2a,#161435)}
+  body[data-fun=maps]{--fun-bg:linear-gradient(180deg,#0e2228,#122019)}
+  body[data-fun=garden]{--fun-bg:linear-gradient(180deg,#0f2026,#13230f)}
+}
+@media (prefers-reduced-motion:reduce){body.fun-on .tiles .tile,body[data-fun] .lead,.tile.fun-hop{animation:none!important}}
+.tile{min-width:0}
+.tile .sm{max-width:100%;white-space:normal;overflow-wrap:break-word}
