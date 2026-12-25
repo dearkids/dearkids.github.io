@@ -70,7 +70,7 @@ function mount(box,opt){
   bar.addEventListener("keydown",function(e){var d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();touched();Z.y=mod(Math.floor(Z.y)+d,12)+.5}});
   cv.addEventListener("pointerdown",function(e){var r=cv.getBoundingClientRect(),k=Z.hit(e.clientX-r.left,e.clientY-r.top);if(!k)return;
     if(k==="sun"||k==="moon"){touched();drag=k;try{cv.setPointerCapture(e.pointerId)}catch(z){}}
-    if(k==="tree"){Z.shakeTree();SOUND.tick(curM)}if(k==="kid"){Z.jump();SOUND.say(S.DATA[cur].wear[0][1]+"!")}});
+    if(k==="tree"){Z.shakeTree();SOUND.tick(curM)}if(k==="kid"||k==="girl"){Z.jump(k);SOUND.say((k==="girl"?S.hold(set,cur):S.DATA[cur].wear[0][1])+"!")}});
   cv.addEventListener("pointermove",function(e){if(drag==="sun"||drag==="moon"){var r=cv.getBoundingClientRect();Z.pull(drag,e.clientX-r.left,e.clientY-r.top)}});
   addEventListener("resize",function(){if(live)layout()});
   return{open:function(s){if(s)set=s;live=true;told={};cur="";curM=-1;playing=!calm;wait=0;drag=null;sunTo=null;Z.set=set;Z.y=S.SETS[set].from.spring+(calm?.5:.01);Z.sun=calm?125:35;drawBar();icons();title();layout();
